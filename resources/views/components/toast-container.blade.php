@@ -123,10 +123,11 @@ window.addEventListener('show-toast', function(e) {
 </script>
 
 <!-- Live Toast Notification Container -->
+@php($toastVariant = $variant ?? 'legacy')
 <div x-data="toastManager()" 
      class="fixed top-5 right-5 z-[999999] flex flex-col space-y-3 max-w-sm w-full pointer-events-none px-4 sm:px-0">
     <template x-for="toast in toasts" :key="toast.id">
-        <div class="pointer-events-auto bg-white border border-slate-200 rounded-2xl shadow-2xl p-4 transition-all duration-300 transform flex items-start space-x-3.5 ring-1 ring-black/5 overflow-hidden relative group hover:border-slate-400 hover:shadow-indigo-500/20 cursor-pointer"
+        <div class="{{ $toastVariant === 'neo' ? 'pointer-events-auto bg-white border-2 border-[#181528] rounded-2xl shadow-[4px_4px_0_#181528] p-4 transition-all duration-300 transform flex items-start space-x-3.5 overflow-hidden relative group hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#181528] cursor-pointer' : 'pointer-events-auto bg-white border border-slate-200 rounded-2xl shadow-2xl p-4 transition-all duration-300 transform flex items-start space-x-3.5 ring-1 ring-black/5 overflow-hidden relative group hover:border-slate-400 hover:shadow-indigo-500/20 cursor-pointer' }}"
              @mouseenter="pauseTimer(toast)"
              @mouseleave="resumeTimer(toast)"
              @click="handleToastClick(toast, $event)"
@@ -138,7 +139,7 @@ window.addEventListener('show-toast', function(e) {
              x-transition:leave-end="opacity-0 scale-95">
 
             <!-- Toast Accent Left Bar -->
-            <div class="absolute left-0 top-0 bottom-0 w-1.5"
+            <div class="absolute left-0 top-0 bottom-0 {{ $toastVariant === 'neo' ? 'w-2 border-r-2 border-[#181528]' : 'w-1.5' }}"
                  :class="{
                      'bg-indigo-600': toast.type === 'message',
                      'bg-emerald-500': toast.type === 'proposal' || toast.type === 'success' || toast.type === 'booking',
@@ -149,13 +150,18 @@ window.addEventListener('show-toast', function(e) {
             </div>
 
             <!-- Icon -->
-            <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5"
+            <div class="{{ $toastVariant === 'neo' ? 'w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 border-2 border-[#181528] mt-0.5' : 'w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5' }}"
                  :class="{
-                     'bg-indigo-50 text-indigo-600 border border-indigo-100': toast.type === 'message',
-                     'bg-emerald-50 text-emerald-600 border border-emerald-100': toast.type === 'proposal' || toast.type === 'success' || toast.type === 'booking',
-                     'bg-pink-50 text-pink-600 border border-pink-100': toast.type === 'application',
-                     'bg-rose-50 text-rose-600 border border-rose-100': toast.type === 'error',
-                     'bg-amber-50 text-amber-600 border border-amber-100': toast.type === 'warning' || toast.type === 'info'
+                     'bg-indigo-50 text-indigo-600 border border-indigo-100': toast.type === 'message' && '{{ $toastVariant }}' !== 'neo',
+                     'bg-emerald-50 text-emerald-600 border border-emerald-100': (toast.type === 'proposal' || toast.type === 'success' || toast.type === 'booking') && '{{ $toastVariant }}' !== 'neo',
+                     'bg-pink-50 text-pink-600 border border-pink-100': toast.type === 'application' && '{{ $toastVariant }}' !== 'neo',
+                     'bg-rose-50 text-rose-600 border border-rose-100': toast.type === 'error' && '{{ $toastVariant }}' !== 'neo',
+                     'bg-amber-50 text-amber-600 border border-amber-100': (toast.type === 'warning' || toast.type === 'info') && '{{ $toastVariant }}' !== 'neo',
+                     'bg-[#7EC4FB]/20 text-[#181528]': toast.type === 'message' && '{{ $toastVariant }}' === 'neo',
+                     'bg-[#E2F163]/40 text-[#181528]': (toast.type === 'proposal' || toast.type === 'success' || toast.type === 'booking') && '{{ $toastVariant }}' === 'neo',
+                     'bg-[#F47FA2]/20 text-[#181528]': toast.type === 'application' && '{{ $toastVariant }}' === 'neo',
+                     'bg-[#FF3E14]/15 text-[#181528]': toast.type === 'error' && '{{ $toastVariant }}' === 'neo',
+                     'bg-[#FAF5EC] text-[#181528]': (toast.type === 'warning' || toast.type === 'info') && '{{ $toastVariant }}' === 'neo'
                  }">
                 <!-- Message Icon -->
                 <template x-if="toast.type === 'message'">
@@ -186,14 +192,14 @@ window.addEventListener('show-toast', function(e) {
             <!-- Content -->
             <div class="min-w-0 flex-grow pr-2">
                 <div class="flex items-center justify-between">
-                    <h4 class="text-xs font-bold text-slate-900 truncate" x-text="toast.title"></h4>
+                    <h4 class="{{ $toastVariant === 'neo' ? 'text-xs font-black text-[#181528] truncate' : 'text-xs font-bold text-slate-900 truncate' }}" x-text="toast.title"></h4>
                 </div>
-                <p class="text-xs text-slate-600 mt-0.5 leading-snug line-clamp-2" x-text="toast.body"></p>
+                <p class="{{ $toastVariant === 'neo' ? 'text-xs text-[#524B66] mt-0.5 leading-snug line-clamp-2 font-medium' : 'text-xs text-slate-600 mt-0.5 leading-snug line-clamp-2' }}" x-text="toast.body"></p>
 
                 <!-- Action Link / Button -->
                 <template x-if="toast.action_url">
                     <div class="mt-2 flex items-center space-x-2">
-                        <span class="inline-flex items-center space-x-1 px-3 py-1 bg-slate-900 group-hover:bg-indigo-600 text-white text-[11px] font-bold rounded-lg transition shadow-sm">
+                        <span class="{{ $toastVariant === 'neo' ? 'inline-flex items-center space-x-1 px-3 py-1 bg-[#181528] text-[#E2F163] text-[11px] font-black rounded-lg transition border border-[#181528]' : 'inline-flex items-center space-x-1 px-3 py-1 bg-slate-900 group-hover:bg-indigo-600 text-white text-[11px] font-bold rounded-lg transition shadow-sm' }}">
                             <span x-text="toast.action_text || 'View Details'"></span>
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                         </span>
@@ -202,7 +208,7 @@ window.addEventListener('show-toast', function(e) {
             </div>
 
             <!-- Close Button -->
-            <button type="button" @click.stop="removeToast(toast.id)" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition" title="Dismiss">
+            <button type="button" @click.stop="removeToast(toast.id)" class="{{ $toastVariant === 'neo' ? 'text-[#827B96] hover:text-[#181528] p-1 rounded-lg transition' : 'text-slate-400 hover:text-slate-700 p-1 rounded-lg transition' }}" title="Dismiss">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
         </div>

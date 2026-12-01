@@ -190,7 +190,7 @@
     <div class="fixed bottom-[10%] right-[15%] w-[45vw] h-[45vw] rounded-full bg-[#BDB0FC]/20 blur-[140px] pointer-events-none -z-10"></div>
 
     <!-- Global Live Toast Alert Container -->
-    @include('components.toast-container')
+    @include('components.toast-container', ['variant' => 'neo'])
 
     @auth
         @php

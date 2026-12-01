@@ -1,4 +1,5 @@
 <!-- Global Command Palette (Ctrl+K) -->
+@php($cpVariant = $variant ?? 'legacy')
 <div x-data="{
     openPalette: false,
     query: '',
@@ -69,7 +70,7 @@ class="relative z-[999999]">
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
          @click="openPalette = false" 
-         class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+         class="{{ $cpVariant === 'neo' ? 'fixed inset-0 bg-[#181528]/50 backdrop-blur-sm' : 'fixed inset-0 bg-slate-900/60 backdrop-blur-xs' }}"></div>
 
     <!-- Modal Box -->
     <div x-show="openPalette"
@@ -79,50 +80,50 @@ class="relative z-[999999]">
          x-transition:leave="transition ease-in duration-150 transform"
          x-transition:leave-start="opacity-100 scale-100"
          x-transition:leave-end="opacity-0 scale-95"
-         class="fixed inset-x-4 top-20 max-w-xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+         class="{{ $cpVariant === 'neo' ? 'fixed inset-x-4 top-20 max-w-xl mx-auto bg-white rounded-3xl shadow-[8px_8px_0_#181528] border-2 border-[#181528] overflow-hidden' : 'fixed inset-x-4 top-20 max-w-xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden' }}">
         
         <!-- Search Input Bar -->
-        <div class="p-4 border-b border-slate-100 flex items-center space-x-3 bg-slate-50/50">
-            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        <div class="{{ $cpVariant === 'neo' ? 'p-4 border-b-2 border-[#181528]/10 flex items-center space-x-3 bg-[#FAF5EC]/70' : 'p-4 border-b border-slate-100 flex items-center space-x-3 bg-slate-50/50' }}">
+            <svg class="{{ $cpVariant === 'neo' ? 'w-5 h-5 text-[#827B96]' : 'w-5 h-5 text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
             <input x-ref="commandInput"
                    type="text"
                    x-model="query"
                    placeholder="Type a page, action, or command... (e.g. Invoices, Campaigns)" 
-                   class="w-full bg-transparent text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-hidden">
-            <span class="px-2 py-0.5 bg-slate-200/80 text-slate-500 text-[10px] font-mono font-bold rounded-md">ESC</span>
+                   class="{{ $cpVariant === 'neo' ? 'w-full bg-transparent text-sm font-bold text-[#181528] placeholder-[#827B96] focus:outline-hidden' : 'w-full bg-transparent text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-hidden' }}">
+            <span class="{{ $cpVariant === 'neo' ? 'px-2 py-0.5 bg-[#E2F163] text-[#181528] text-[10px] font-mono font-bold rounded-md border border-[#181528]' : 'px-2 py-0.5 bg-slate-200/80 text-slate-500 text-[10px] font-mono font-bold rounded-md' }}">ESC</span>
         </div>
 
         <!-- Filtered Items List -->
-        <div class="max-h-80 overflow-y-auto p-2 divide-y divide-slate-50">
+        <div class="{{ $cpVariant === 'neo' ? 'max-h-80 overflow-y-auto p-2 divide-y divide-[#181528]/10' : 'max-h-80 overflow-y-auto p-2 divide-y divide-slate-50' }}">
             <template x-for="item in filteredItems" :key="item.title">
                 <a :href="item.url" 
                    @click="openPalette = false"
-                   class="flex items-center justify-between p-3 rounded-xl hover:bg-indigo-50/70 group transition-colors">
+                   class="{{ $cpVariant === 'neo' ? 'flex items-center justify-between p-3 rounded-xl hover:bg-[#E2F163]/20 group transition-colors' : 'flex items-center justify-between p-3 rounded-xl hover:bg-indigo-50/70 group transition-colors' }}">
                     <div class="flex items-center space-x-3">
-                        <i :data-lucide="item.icon" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition-colors"></i>
+                        <i :data-lucide="item.icon" class="{{ $cpVariant === 'neo' ? 'w-4 h-4 text-[#827B96] group-hover:text-[#181528] transition-colors' : 'w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition-colors' }}"></i>
                         <div>
-                            <div class="text-sm font-bold text-slate-800 group-hover:text-indigo-600 transition-colors" x-text="item.title"></div>
-                            <div class="text-[11px] text-slate-400 font-medium" x-text="item.category"></div>
+                            <div class="{{ $cpVariant === 'neo' ? 'text-sm font-bold text-[#181528] transition-colors' : 'text-sm font-bold text-slate-800 group-hover:text-indigo-600 transition-colors' }}" x-text="item.title"></div>
+                            <div class="{{ $cpVariant === 'neo' ? 'text-[11px] text-[#827B96] font-semibold' : 'text-[11px] text-slate-400 font-medium' }}" x-text="item.category"></div>
                         </div>
                     </div>
-                    <svg class="w-4 h-4 text-slate-300 group-hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    <svg class="{{ $cpVariant === 'neo' ? 'w-4 h-4 text-[#827B96] group-hover:text-[#181528] transition-colors' : 'w-4 h-4 text-slate-300 group-hover:text-indigo-600 transition-colors' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                 </a>
             </template>
             <template x-if="filteredItems.length === 0">
-                <div class="p-8 text-center text-xs text-slate-400">
+                <div class="{{ $cpVariant === 'neo' ? 'p-8 text-center text-xs text-[#827B96] font-semibold' : 'p-8 text-center text-xs text-slate-400' }}">
                     No results found for "<span x-text="query"></span>".
                 </div>
             </template>
         </div>
 
         <!-- Footer -->
-        <div class="p-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 px-4">
+        <div class="{{ $cpVariant === 'neo' ? 'p-3 bg-[#FAF5EC] border-t-2 border-[#181528]/10 flex items-center justify-between text-[11px] text-[#827B96] px-4 font-semibold' : 'p-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 px-4' }}">
             <div class="flex items-center space-x-2">
                 <span>Navigate</span>
-                <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]">↑</kbd>
-                <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]">↓</kbd>
+                <kbd class="{{ $cpVariant === 'neo' ? 'px-1.5 py-0.5 bg-white border border-[#181528]/20 rounded font-mono text-[10px] text-[#181528]' : 'px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]' }}">↑</kbd>
+                <kbd class="{{ $cpVariant === 'neo' ? 'px-1.5 py-0.5 bg-white border border-[#181528]/20 rounded font-mono text-[10px] text-[#181528]' : 'px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]' }}">↓</kbd>
             </div>
-            <div>Press <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]">Ctrl+K</kbd> anywhere</div>
+            <div>Press <kbd class="{{ $cpVariant === 'neo' ? 'px-1.5 py-0.5 bg-white border border-[#181528]/20 rounded font-mono text-[10px] text-[#181528]' : 'px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-[10px]' }}">Ctrl+K</kbd> anywhere</div>
         </div>
     </div>
 </div>
