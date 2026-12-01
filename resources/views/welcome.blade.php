@@ -234,7 +234,7 @@
     </style>
 </head>
 
-<body class="bg-[#FAF5EC] text-[#181528] min-h-screen relative font-sans overflow-x-hidden" x-data="{ mobileMenuOpen: false }">
+<body class="bg-[#FAF5EC] text-[#181528] min-h-screen relative font-sans overflow-x-hidden">
 
     <!-- Fixed Ambient Noise Texture -->
     <div class="fixed inset-0 pointer-events-none z-50 noise-bg"></div>

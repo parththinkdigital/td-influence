@@ -1,6 +1,6 @@
 ﻿    <header class="sticky top-4 z-40 px-4 sm:px-6 mb-4">
-        <div class="max-w-7xl mx-auto">
-            <nav class="bg-white/85 backdrop-blur-2xl border-2 border-[#181528] rounded-full px-4 sm:px-6 py-3 flex items-center justify-between shadow-[4px_4px_0_#181528] transition-all duration-300" x-data="{ open: false }">
+        <div class="max-w-7xl mx-auto" x-data="{ open: false }" @keydown.escape.window="open = false" @click.outside="open = false" @resize.window="if (window.innerWidth >= 768) open = false">
+            <nav class="bg-white/85 backdrop-blur-2xl border-2 border-[#181528] rounded-full px-4 sm:px-6 py-3 flex items-center justify-between shadow-[4px_4px_0_#181528] transition-all duration-300">
                 
                 <!-- Brand Signature -->
                 <a href="{{ route('home') }}" class="flex items-center space-x-3 group">
@@ -72,13 +72,14 @@
                 </div>
 
                 <!-- Mobile Hamburger Button -->
-                <button @click="open = !open" class="md:hidden w-9 h-9 rounded-full bg-black/5 flex items-center justify-center text-[#181528] hover:bg-black/10 transition border border-[#181528]/20">
+                <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-controls="public-mobile-menu" class="md:hidden w-9 h-9 rounded-full bg-black/5 flex items-center justify-center text-[#181528] hover:bg-black/10 transition border border-[#181528]/20">
                     <i class="fa-solid" :class="open ? 'fa-xmark' : 'fa-bars'"></i>
+                    <span class="sr-only">Toggle navigation menu</span>
                 </button>
             </nav>
 
             <!-- Mobile Dropdown -->
-            <div x-show="open" x-cloak class="md:hidden mt-2 bg-white/95 backdrop-blur-2xl border-2 border-[#181528] rounded-3xl p-5 shadow-[6px_6px_0_#181528] space-y-2">
+            <div id="public-mobile-menu" x-show="open" x-cloak @click="if ($event.target.closest('a, button')) open = false" class="md:hidden mt-2 bg-white/95 backdrop-blur-2xl border-2 border-[#181528] rounded-3xl p-5 shadow-[6px_6px_0_#181528] space-y-2">
                 <a href="{{ route('home') }}" class="block px-3 py-2 rounded-xl text-[#181528] font-bold hover:bg-[#FAF5EC]">Discover</a>
                 <a href="{{ route('influencers.public') }}" class="block px-3 py-2 rounded-xl text-[#181528] font-bold hover:bg-[#FAF5EC]">Talent Directory</a>
                 <a href="{{ route('campaigns.public') }}" class="block px-3 py-2 rounded-xl text-[#181528] font-bold hover:bg-[#FAF5EC]">Campaign Briefs</a>
