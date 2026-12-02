@@ -124,7 +124,7 @@ Route::prefix('brand')->middleware(['auth', RoleMiddleware::class.':brand'])->na
 
     Route::get('/campaigns', [BrandController::class, 'campaignsIndex'])->name('campaigns');
     Route::get('/campaigns/create', [BrandController::class, 'campaignCreate'])->name('campaigns.create');
-    Route::post('/campaigns', [BrandController::class, 'campaignStore']);
+    Route::post('/campaigns', [BrandController::class, 'campaignStore'])->name('campaigns.store');
     Route::get('/campaigns/{id}', [BrandController::class, 'campaignShow'])->name('campaigns.show');
     Route::get('/campaigns/{id}/edit', [BrandController::class, 'campaignEdit'])->name('campaigns.edit');
     Route::put('/campaigns/{id}', [BrandController::class, 'campaignUpdate'])->name('campaigns.update');

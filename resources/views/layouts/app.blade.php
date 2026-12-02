@@ -413,7 +413,7 @@
                     </mask>
                 </defs>
                 {{-- Green paper — top portion only; JS updates height to match content div --}}
-                <rect id="tm-green-rect" x="0" y="0" width="1440" height="320" fill="#9CC4A4" mask="url(#tmPaperMask)"/>
+                <rect id="tm-green-rect" x="0" y="0" width="1440" height="320" fill="#FAF5EC" mask="url(#tmPaperMask)"/>
                 <rect id="tm-grain-rect" x="0" y="0" width="1440" height="320" fill="#000" mask="url(#tmPaperMask)" filter="url(#tmGrain)" opacity="0.4" style="mix-blend-mode:multiply"/>
             </svg>
 
@@ -615,7 +615,7 @@
 
             var p = document.createElementNS(svgNs, 'path');
             p.setAttribute('d', currentPath);
-            p.setAttribute('fill', '#9CC4A4');
+            p.setAttribute('fill', '#FAF5EC');
             p.setAttribute('stroke', 'rgba(18,22,29,0.08)');
             p.setAttribute('stroke-width', '1');
             pieceSvg.appendChild(p);

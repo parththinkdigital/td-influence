@@ -22,7 +22,7 @@
         </div>
 
         <div class="bg-white border-2 border-[#181528] rounded-3xl shadow-[4px_4px_0_#181528] p-6 sm:p-10 shadow-[3px_3px_0_#181528]">
-            <form method="POST" action="{{ route('brand.campaigns') }}" class="space-y-8">
+            <form method="POST" action="{{ route('brand.campaigns.store') }}" class="space-y-8">
                 @csrf
 
                 <!-- Section 1: Campaign Details -->
@@ -256,7 +256,7 @@
                     <a href="{{ route('brand.campaigns') }}" class="px-5 py-3 bg-white hover:bg-[#FAF5EC] text-[#181528] border-2 border-[#181528] font-bold rounded-xl text-xs transition">
                         Cancel
                     </a>
-                    <button type="submit" class="px-8 py-4 rounded-xl font-black bg-brand-600 hover:bg-brand-700 text-white transition text-sm shadow-md shadow-indigo-500/20">
+                    <button type="submit" class="px-8 py-4 rounded-xl font-black bg-[#181528] hover:bg-[#2a2545] text-[#E2F163] border-2 border-[#181528] shadow-[3px_3px_0_#7EC4FB] transition text-sm">
                         Publish Requirement to Marketplace &rarr;
                     </button>
                 </div>

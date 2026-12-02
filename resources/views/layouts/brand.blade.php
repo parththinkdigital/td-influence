@@ -22,6 +22,7 @@
                         pinkpop: { DEFAULT: '#F47FA2' },
                         skyblue: { DEFAULT: '#7EC4FB', soft: '#EAF5FE' },
                         lilac: { DEFAULT: '#BDB0FC' },
+                        brand: { 50: '#FAF5EC', 100: '#F4ECE0', 200: '#D9CFC0', 500: '#524B66', 600: '#181528', 700: '#2A2545' },
                     }
                 }
             }

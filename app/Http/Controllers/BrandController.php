@@ -16,8 +16,10 @@ use App\Models\Message;
 use App\Models\Review;
 use App\Models\TalentProfile;
 use App\Services\InvoiceService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class BrandController extends Controller
@@ -107,6 +109,113 @@ class BrandController extends Controller
         $industries = Industry::all();
 
         return view('brand.campaigns.create', compact('categories', 'industries'));
+    }
+
+    public function campaignStore(Request $request): RedirectResponse
+    {
+        $brandProfile = $this->getBrandProfile();
+
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'campaign_name' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
+            'campaign_type' => 'required|string|max:255',
+            'description' => 'required|string',
+            'talent_type' => 'required|string|max:255',
+            'gender_req' => 'required|string|max:255',
+            'number_required' => 'required|integer|min:1',
+            'height_min_cm' => 'nullable|integer|min:0',
+            'height_max_cm' => 'nullable|integer|min:0',
+            'age_min' => 'nullable|integer|min:0',
+            'age_max' => 'nullable|integer|min:0',
+            'work_mode' => 'required|string|max:255',
+            'city' => 'nullable|string|max:255',
+            'venue' => 'nullable|string|max:255',
+            'application_deadline' => 'nullable|date',
+            'shoot_date' => 'nullable|date',
+            'call_time' => 'nullable|string|max:255',
+            'budget_type' => 'required|string|max:255',
+            'budget_min' => 'required|numeric|min:0',
+            'budget_max' => 'required|numeric|min:0|gte:budget_min',
+            'deliverable_names' => 'nullable|array',
+            'deliverable_names.*' => 'nullable|string|max:255',
+            'deliverable_types' => 'nullable|array',
+            'deliverable_types.*' => 'nullable|string|max:255',
+            'deliverable_quantities' => 'nullable|array',
+            'deliverable_quantities.*' => 'nullable|integer|min:1',
+            'usage_duration' => 'nullable|string|max:255',
+            'geography' => 'nullable|string|max:255',
+            'exclusivity' => 'nullable|string|max:255',
+        ]);
+
+        $campaign = DB::transaction(function () use ($brandProfile, $validated) {
+            $campaign = $brandProfile->campaigns()->create([
+                'title' => $validated['title'],
+                'campaign_name' => $validated['campaign_name'],
+                'slug' => $this->generateUniqueCampaignSlug($validated['title']),
+                'category_id' => $validated['category_id'],
+                'campaign_type' => $validated['campaign_type'],
+                'description' => $validated['description'],
+                'talent_type' => $validated['talent_type'],
+                'gender_req' => $validated['gender_req'],
+                'number_required' => $validated['number_required'],
+                'height_min_cm' => $validated['height_min_cm'] ?? null,
+                'height_max_cm' => $validated['height_max_cm'] ?? null,
+                'age_min' => $validated['age_min'] ?? null,
+                'age_max' => $validated['age_max'] ?? null,
+                'work_mode' => $validated['work_mode'],
+                'country' => 'India',
+                'city' => $validated['city'] ?? null,
+                'venue' => $validated['venue'] ?? null,
+                'application_deadline' => $validated['application_deadline'] ?? null,
+                'shoot_date' => $validated['shoot_date'] ?? null,
+                'call_time' => $validated['call_time'] ?? null,
+                'budget_type' => $validated['budget_type'],
+                'budget_min' => $validated['budget_min'],
+                'budget_max' => $validated['budget_max'],
+                'currency' => 'INR',
+                'status' => 'published',
+            ]);
+
+            foreach ($validated['deliverable_names'] ?? [] as $index => $name) {
+                $name = trim((string) $name);
+
+                if ($name === '') {
+                    continue;
+                }
+
+                $campaign->deliverables()->create([
+                    'name' => $name,
+                    'type' => $validated['deliverable_types'][$index] ?? 'photo_pack',
+                    'quantity' => max(1, (int) ($validated['deliverable_quantities'][$index] ?? 1)),
+                ]);
+            }
+
+            $campaign->usageRight()->create([
+                'channels' => ['organic_social'],
+                'duration' => $validated['usage_duration'] ?? '3_months',
+                'geography' => $validated['geography'] ?? 'India',
+                'exclusivity' => $validated['exclusivity'] ?? 'none',
+            ]);
+
+            return $campaign;
+        });
+
+        return redirect()->route('brand.campaigns')->with('success', 'Requirement published to the marketplace.');
+    }
+
+    private function generateUniqueCampaignSlug(string $title): string
+    {
+        $base = Str::slug($title) ?: 'campaign';
+        $slug = $base;
+        $suffix = 2;
+
+        while (Campaign::where('slug', $slug)->exists()) {
+            $slug = $base.'-'.$suffix;
+            $suffix++;
+        }
+
+        return $slug;
     }
 
     public function campaignEdit($id)
